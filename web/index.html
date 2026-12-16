@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>KT Pilot</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232255D4'/%3E%3Cpath d='M8 22V14M14 22V8M20 22v-6M25 22H7' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/app.css?v=46">
+  <link rel="stylesheet" href="/assets/autorules.css?v=44">
+  <link rel="stylesheet" href="/assets/rule-presets.css?v=43">
+  <script defer src="https://telegram.org/js/telegram-web-app.js?59"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="top-title"><b id="title">KT Pilot</b><span id="subtitle"></span></div>
+      <button class="icon-btn" id="btn-theme" aria-label="Переключить тему" title="Тема оформления">◐</button>
+      <button class="icon-btn" id="btn-refresh" aria-label="Обновить">↻</button>
+      <button class="me-btn" id="btn-menu" aria-label="Меню и настройки" hidden>·</button>
+    </header>
+    <fieldset id="fb-provider" class="fb-provider" hidden>
+      <legend>Источник аккаунтов</legend>
+      <label><input id="fb-source-tool" name="fb-source" type="radio" value="fbtool"> FB Tool</label>
+      <label><input id="fb-source-bulka" name="fb-source" type="radio" value="bulka"> Булка</label>
+    </fieldset>
+    <nav class="fb-nav" id="fb-nav" aria-label="Реклама в Facebook" hidden>
+      <a href="#launch" data-fb-tab="launch">Запуск</a>
+      <a href="#autopilot" data-fb-tab="autopilot">Кампании</a>
+      <a href="#autorules" data-fb-tab="autorules">Автоправила</a>
+    </nav>
+    <main id="view" tabindex="-1"></main>
+    <nav class="tabs" id="tabs" aria-label="Разделы KT Pilot">
+      <a href="#home" data-tab="home"><i class="ti ti-home"></i><span>Сводка</span></a>
+      <a href="#bundles" data-tab="bundles"><i class="ti ti-bundles"></i><span>Связки</span></a>
+      <a href="#reports" data-tab="reports"><i class="ti ti-reports"></i><span>Отчёты</span></a>
+      <a href="#ai" data-tab="ai"><i class="ti ti-ai"></i><span>ИИ</span><em id="ai-dot" class="dot" hidden></em></a>
+      <a href="#actions" data-tab="actions"><i class="ti ti-actions"></i><span>Действия</span><em id="badge" hidden></em></a>
+    </nav>
+  </div>
+  <div id="sheet" class="sheet" hidden><div class="sheet-bg" data-close></div><div class="sheet-body" id="sheet-body" role="dialog" aria-modal="true" aria-label="KT Pilot" tabindex="-1"></div></div>
+  <div id="toast" class="toast" aria-live="polite" aria-atomic="true" hidden></div>
+  <script defer src="/assets/rule-presets.js?v=43"></script>
+  <script defer src="/assets/winner-launches.js?v=43"></script>
+  <script defer src="/assets/campaign-copies.js?v=43"></script>
+  <script defer src="/assets/autorules.js?v=43"></script>
+  <script defer src="/assets/bulka.js?v=59"></script>
+  <script defer src="/assets/app.js?v=61"></script>
+</body>
+</html>

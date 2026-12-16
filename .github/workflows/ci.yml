@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python dependencies
+        run: |
+          pip install -r requirements.txt pytest pytest-xdist
+
+      - name: Run Python test suite
+        run: pytest -n auto -q --tb=short
+
+      - name: Run Frontend JS regression suites
+        run: |
+          node tests/frontend_regressions.js
+          node tests/winner_frontend.js
+
+      - name: Check repository hygiene (no secrets, forbidden files, or em-dashes)
+        run: |
+          python - <<'EOF'
+          import pathlib, re
+
+          forbidden_ext = (".db", ".sqlite", ".sqlite3", ".bak", ".old", ".orig", ".save")
+          secret_rx = re.compile(r"(?:BEGIN [A-Z ]*PRIVATE KEY|\b\d{8,10}:AA[A-Za-z0-9_-]{30,}|\bsk-[A-Za-z0-9]{24,})")
+          errors = []
+
+          for p in sorted(pathlib.Path(".").rglob("*")):
+              if not p.is_file() or any(part in {".git", ".venv", "__pycache__", "node_modules"} for part in p.parts):
+                  continue
+              name = p.name.lower()
+              if name == ".env" or any(name.endswith(ext) for ext in forbidden_ext):
+                  errors.append(f"Forbidden file tracked: {p}")
+              if p.suffix.lower() in {".py", ".js", ".css", ".html", ".md", ".yml", ".yaml"}:
+                  txt = p.read_text(encoding="utf-8", errors="ignore")
+                  if "\u2014" in txt:
+                      errors.append(f"Literal U+2014 em-dash found in: {p}")
+                  if secret_rx.search(txt):
+                      errors.append(f"Potential secret pattern found in: {p}")
+
+          if errors:
+              for e in errors:
+                  print(e)
+              raise SystemExit(1)
+          print("Hygiene checks passed cleanly.")
+          EOF

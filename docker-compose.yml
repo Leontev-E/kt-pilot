@@ -1,0 +1,16 @@
+services:
+  pilot:
+    build: .
+    image: ${IMAGE:-kt-pilot:latest}
+    container_name: ${CONTAINER_NAME:-kt-pilot}
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:${HOST_PORT:-8078}:8000"
+    volumes:
+      - ./data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

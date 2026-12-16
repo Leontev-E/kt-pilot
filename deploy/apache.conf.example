@@ -1,0 +1,27 @@
+# Apache2 reverse-proxy vhost template for KT Pilot
+# Requires: a2enmod ssl proxy proxy_http headers rewrite
+
+<VirtualHost *:80>
+    ServerName pilot.example.com
+    Redirect permanent / https://pilot.example.com/
+</VirtualHost>
+
+<VirtualHost *:443>
+    ServerName pilot.example.com
+
+    SSLEngine on
+    SSLCertificateFile    /etc/letsencrypt/live/pilot.example.com/fullchain.pem
+    SSLCertificateKeyFile /etc/letsencrypt/live/pilot.example.com/privkey.pem
+
+    ProxyPreserveHost On
+    ProxyTimeout 180
+    RequestHeader set X-Forwarded-Proto "https"
+
+    # Block dotfiles (except .well-known) and backup/env/database extensions
+    RewriteEngine On
+    RewriteRule "^/\.(?!well-known)" - [F,L]
+    RewriteRule "\.(?:bak|old|orig|save|swp|sql|sqlite|db|disabled|env)(?:\.|$)" - [F,L]
+
+    ProxyPass        / http://127.0.0.1:8078/
+    ProxyPassReverse / http://127.0.0.1:8078/
+</VirtualHost>
