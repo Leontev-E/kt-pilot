@@ -11,6 +11,8 @@
 
 > **Deploying with an AI coding assistant?** Hand [AI_SETUP_GUIDE.md](AI_SETUP_GUIDE.md) ([Russian](AI_SETUP_GUIDE.ru.md)) to Claude, ChatGPT, Gemini, Codex, or Cursor. It includes a copy-paste Master Prompt and adapter contracts to connect **any server**, **any AI/LLM**, **any tracker**, and **any autouploader**.
 
+> **Test results & review:** Read the breakdown of live testing results in this [Telegram post](https://t.me/boostclicks/729) (Russian).
+
 ---
 
 ## Screenshots
@@ -169,3 +171,11 @@ python tests/dev_server.py
 - **English**: [README.md](README.md) | [AI_SETUP_GUIDE.md](AI_SETUP_GUIDE.md)
 - **Russian**: [README.ru.md](README.ru.md) | [AI_SETUP_GUIDE.ru.md](AI_SETUP_GUIDE.ru.md)
 - **Governance**: [CONTRIBUTING.md](CONTRIBUTING.md) | [SECURITY.md](SECURITY.md) | [LICENSE](LICENSE)
+
+---
+
+## Author & Links
+
+- **Telegram Channel**: [t.me/boostclicks](https://t.me/boostclicks)
+- **Website**: [boostclicks.tech](https://boostclicks.tech/)
+- **Testing Results Review**: [t.me/boostclicks/729](https://t.me/boostclicks/729)

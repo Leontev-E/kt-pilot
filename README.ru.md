@@ -11,6 +11,8 @@
 
 > **Разворачиваете с помощью ИИ-ассистента?** Отправьте файл [AI_SETUP_GUIDE.ru.md](AI_SETUP_GUIDE.ru.md) ([English](AI_SETUP_GUIDE.md)) в Claude, ChatGPT, Gemini, Codex или Cursor. Внутри готовый мастер-промпт и контракты адаптеров для подключения к **любому серверу**, **любой ИИ-модели**, **любому трекеру** и **любому автозаливу**.
 
+> **Обзор результатов тестирования:** подробный разбор и итоги тестов в работе смотрите в [посте в Telegram-канале](https://t.me/boostclicks/729).
+
 ---
 
 ## Скриншоты
@@ -169,3 +171,11 @@ python tests/dev_server.py
 - **English**: [README.md](README.md) | [AI_SETUP_GUIDE.md](AI_SETUP_GUIDE.md)
 - **Русский**: [README.ru.md](README.ru.md) | [AI_SETUP_GUIDE.ru.md](AI_SETUP_GUIDE.ru.md)
 - **Прочее**: [CONTRIBUTING.md](CONTRIBUTING.md) | [SECURITY.md](SECURITY.md) | [LICENSE](LICENSE)
+
+---
+
+## Автор и ссылки
+
+- **Telegram-канал**: [t.me/boostclicks](https://t.me/boostclicks)
+- **Сайт**: [boostclicks.tech](https://boostclicks.tech/)
+- **Обзор результатов тестирования**: [t.me/boostclicks/729](https://t.me/boostclicks/729)
